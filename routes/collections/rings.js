@@ -1,0 +1,27 @@
+const { filters } = require('../../models/filtering');
+const express = require('express');
+
+
+const router = express.Router();
+
+router.get('/', async (req, res) => {
+    
+    try {
+
+        const rings = await filters('Rings', req.query);
+
+        res.json(rings);
+
+        
+    }
+
+    catch (ex) {
+
+        console.error(ex);
+        
+        res.status(500).json('internal server error');
+    }
+});
+
+module.exports = router;
+
